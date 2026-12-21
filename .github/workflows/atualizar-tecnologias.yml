@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   atualizar:
@@ -31,67 +30,14 @@ jobs:
           IGNORAR_REPOS: ${{ vars.IGNORAR_REPOS }}
         run: python3 scripts/atualizar-tecnologias.py
 
-      - name: Abrir ou atualizar pull request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TECH_TOKEN: ${{ secrets.TECH_TOKEN }}
+      - name: Enviar as mudancas
         run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet; then
             echo "Sem mudancas."
             exit 0
           fi
-
-          api() {
-            local metodo="$1" url="$2" dados="${3:-}"
-            if [ -n "$dados" ]; then
-              curl -fsS -o /dev/null -X "$metodo" \
-                -H "Authorization: Bearer $TECH_TOKEN" \
-                -H "Accept: application/vnd.github+json" \
-                -H "X-GitHub-Api-Version: 2022-11-28" \
-                "$url" -d "$dados"
-            else
-              curl -fsS -o /dev/null -X "$metodo" \
-                -H "Authorization: Bearer $TECH_TOKEN" \
-                -H "Accept: application/vnd.github+json" \
-                -H "X-GitHub-Api-Version: 2022-11-28" \
-                "$url"
-            fi
-          }
-
-          # Prepara o repositorio para o fluxo automatico. E idempotente e
-          # tolerante a falha: se o TECH_TOKEN nao tiver permissao de admin,
-          # as opcoes precisam ser ligadas manualmente nas configuracoes.
-          if [ -n "${TECH_TOKEN:-}" ]; then
-            api PUT \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/permissions/workflow" \
-              '{"can_approve_pull_request_reviews":true}' || \
-              echo "aviso: habilite Settings > Actions > General > Workflow permissions > 'Allow GitHub Actions to create and approve pull requests'."
-            api PATCH \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY" \
-              '{"allow_auto_merge":true}' || \
-              echo "aviso: habilite Settings > General > Allow auto-merge."
-          fi
-
-          BRANCH="chore/atualizar-tecnologias"
-          git checkout -B "$BRANCH"
           git add README.md README.pt-BR.md
           git commit -m "chore: atualiza as tecnologias dos READMEs"
-          git push --force -u origin "$BRANCH"
-
-          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "chore: atualiza as tecnologias dos READMEs" \
-              --body "Atualizacao automatica dos selos de tecnologias dos READMEs." || {
-                echo "erro: nao foi possivel abrir a PR com o GITHUB_TOKEN. Habilite 'Allow GitHub Actions to create and approve pull requests' em Settings > Actions > General > Workflow permissions (ou de ao TECH_TOKEN permissao de Pull requests: write)."
-                exit 1
-              }
-          fi
-
-          # main e protegida: sem auto-merge a PR fica aberta para revisao.
-          gh pr merge "$BRANCH" --auto --squash || \
-            echo "aviso: habilite o auto-merge (Settings > General > Allow auto-merge) ou faca o merge manualmente."
+          git push
