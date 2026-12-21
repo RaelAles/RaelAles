@@ -5,6 +5,9 @@ on:
   repository_dispatch:
     types: [atualizar-tecnologias]
   workflow_dispatch:
+  # Rede de seguranca: atualiza periodicamente mesmo sem o dispatch do Portfolio.
+  schedule:
+    - cron: "0 6 * * *"
   push:
     paths:
       - "scripts/atualizar-tecnologias.py"
