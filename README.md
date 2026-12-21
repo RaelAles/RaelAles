@@ -9,13 +9,13 @@
 
 <p align="justify">Before any line of code, there is a question every person carries without realizing it: who decides the path I follow?</p>
 
-<p align="justify">Maybe the answer is comfortable. Maybe it is routine, other people's expectations, habit. Maybe it is a system we learned not to question. Stop for a moment and look at the choices you made this week. How many were really yours?</p>
+<p align="justify">Maybe the answer is comfortable: routine, other people's expectations, habit. Maybe it is a system we learned not to question. Stop for a moment and look at the choices you made this week. How many were really yours?</p>
 
-<p align="justify">Freedom is not a distant territory, reserved for those born on the right side of history. It begins with a small gesture: the moment someone realizes they can choose, and that each choice gradually draws who they become.</p>
+<p align="justify">Freedom is not a distant territory, reserved for those born on the right side of history. It begins with a small gesture: the moment someone realizes they can choose and that each choice gradually draws, little by little, who they become.</p>
 
-<p align="justify">Fighting for that freedom is a continuous act. It can be physical, when the body seeks room to exist. It can be emotional, when the mind refuses to live under fear or under voices that do not belong to it. No one receives it ready-made. It is won with patience and courage, day after day.</p>
+<p align="justify">Fighting for that freedom is a continuous act. It can be physical, when the body seeks room to exist. It can be emotional, when the mind refuses to live under fear or under voices that do not belong to it. No one receives it ready-made: it is won with patience and courage, day after day.</p>
 
-<p align="justify">In the digital world, that same struggle takes a specific form. There are programs that work like closed boxes: you use them but don't understand them; you trust them but cannot verify; you depend on the will of whoever built them. And there are programs that work like open windows. Anyone can look inside, learn from what they find, change what doesn't serve them, and share the result with whoever comes next.</p>
+<p align="justify">In the digital world, that same struggle takes a specific form. There are programs that work like closed boxes: you use them, but you don't understand them; you trust them, but you cannot verify them; you depend on the will of whoever built them. And there are programs that work like open windows: anyone can look inside, learn from what they find, change what doesn't serve them, and share the result with whoever comes next.</p>
 
 <p align="justify">Free code is, to me, freedom translated into the language of machines. It is the promise that knowledge does not need to be locked away to be useful, and that the tool can serve the person who uses it, not only the person who sells it.</p>
 
