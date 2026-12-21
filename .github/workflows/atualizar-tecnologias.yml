@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   atualizar:
@@ -30,14 +31,29 @@ jobs:
           IGNORAR_REPOS: ${{ vars.IGNORAR_REPOS }}
         run: python3 scripts/atualizar-tecnologias.py
 
-      - name: Enviar as mudancas
+      - name: Abrir ou atualizar pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet; then
             echo "Sem mudancas."
-          else
-            git add README.md README.pt-BR.md
-            git commit -m "chore: atualiza as tecnologias dos READMEs"
-            git push
+            exit 0
           fi
+          BRANCH="chore/atualizar-tecnologias"
+          git checkout -B "$BRANCH"
+          git add README.md README.pt-BR.md
+          git commit -m "chore: atualiza as tecnologias dos READMEs"
+          git push --force -u origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: atualiza as tecnologias dos READMEs" \
+              --body "Atualizacao automatica dos selos de tecnologias dos READMEs."
+          fi
+          # main e protegida: a PR fica aberta para revisao se o merge
+          # automatico nao estiver habilitado no repositorio.
+          gh pr merge "$BRANCH" --auto --squash || \
+            echo "aviso: ative o merge automatico na PR ou faca o merge manualmente."
