@@ -38,6 +38,6 @@ jobs:
             echo "Sem mudancas."
             exit 0
           fi
-          git add README.md README.pt-BR.md
+          git add README.md
           git commit -m "chore: atualiza as tecnologias dos READMEs"
           git push

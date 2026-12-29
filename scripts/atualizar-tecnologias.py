@@ -163,9 +163,8 @@ def main():
         return
     bloco = montar_bloco(total)
     mudou = False
-    for caminho in ("README.md", "README.pt-BR.md"):
-        if os.path.exists(caminho):
-            mudou = atualizar_arquivo(caminho, bloco) or mudou
+    if os.path.exists("README.md"):
+        mudou = atualizar_arquivo("README.md", bloco)
     ranking = ", ".join(
         f"{nome} ({tamanho})"
         for nome, tamanho in sorted(total.items(), key=lambda i: i[1], reverse=True)[:MAX]

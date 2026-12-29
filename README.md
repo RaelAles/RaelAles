@@ -1,11 +1,8 @@
 <!-- noport -->
-<p align="left"><sub><b>EN</b> · <a href="README.pt-BR.md">PT</a></sub></p>
 
 <p align="right"><a href="https://raelales.com/apoiar" title="Support Rael Ales and his projects"><img src=".github/assets/support-en.svg" alt="Support me — help keep the Rael Ales projects free and up to date"></a></p>
 
 # About
-
-<!-- Language: English · [Português (Brasil)](README.pt-BR.md) -->
 
 <p align="justify">Before any line of code, there is a question every person carries without realizing it: who decides the path I follow?</p>
 
