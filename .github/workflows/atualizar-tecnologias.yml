@@ -23,7 +23,7 @@ jobs:
       - name: Baixar o repositorio
         uses: actions/checkout@v4
 
-      - name: Atualizar os READMEs
+      - name: Atualizar o README
         env:
           TECH_TOKEN: ${{ secrets.TECH_TOKEN }}
           MAX_LINGUAGENS: "8"
@@ -39,5 +39,5 @@ jobs:
             exit 0
           fi
           git add README.md
-          git commit -m "chore: atualiza as tecnologias dos READMEs"
+          git commit -m "chore: atualiza as tecnologias do README"
           git push

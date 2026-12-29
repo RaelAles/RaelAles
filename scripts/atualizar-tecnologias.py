@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atualiza os selos de tecnologias nos READMEs a partir das linguagens dos
+"""Atualiza os selos de tecnologias no README a partir das linguagens dos
 repositorios do dono da conta.
 
 Roda no GitHub Actions. Exige o secret TECH_TOKEN (Personal Access Token com
@@ -162,15 +162,13 @@ def main():
         print("Nenhuma linguagem encontrada; nada a atualizar.", file=sys.stderr)
         return
     bloco = montar_bloco(total)
-    mudou = False
-    if os.path.exists("README.md"):
-        mudou = atualizar_arquivo("README.md", bloco)
+    mudou = atualizar_arquivo("README.md", bloco)
     ranking = ", ".join(
         f"{nome} ({tamanho})"
         for nome, tamanho in sorted(total.items(), key=lambda i: i[1], reverse=True)[:MAX]
     )
     print(f"Linguagens (bytes): {ranking}")
-    print("READMEs atualizados." if mudou else "Sem mudancas.")
+    print("README atualizado." if mudou else "Sem mudancas.")
 
 
 if __name__ == "__main__":
