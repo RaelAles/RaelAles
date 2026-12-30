@@ -26,11 +26,13 @@
 
 <!-- TECH:START -->
 ![HTML](https://img.shields.io/badge/HTML-2A1480?style=for-the-badge)
-![JavaScript](https://img.shields.io/badge/JavaScript-AA2745?style=for-the-badge)
+![Rust](https://img.shields.io/badge/Rust-9D962F?style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-902772?style=for-the-badge)
-![Lua](https://img.shields.io/badge/Lua-1E803D?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-539C3A?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-AA2745?style=for-the-badge)
 ![CSS](https://img.shields.io/badge/CSS-248A82?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-539C3A?style=for-the-badge)
+![Lua](https://img.shields.io/badge/Lua-1E803D?style=for-the-badge)
+![Shell](https://img.shields.io/badge/Shell-7A4C2E?style=for-the-badge)
 <!-- TECH:END -->
 
 <p align="right"><a href="https://raelales.com">raelales.com</a></p>
